@@ -1,0 +1,55 @@
+<main class="results">
+  <header class="results__brand">
+    <app-header-cream-logo></app-header-cream-logo>
+  </header>
+
+  <div class="results_content_inner">
+    <section class="results__content">
+      <ng-container *ngIf="generating$ | async as generating; else resultsContent">
+        <app-loading-screen *ngIf="generating"></app-loading-screen>
+      </ng-container>
+      <ng-template #resultsContent>
+
+        <article class="header__article">
+          <h1>Generated recipes</h1>
+          <img src="assets/img/recipe-results/Visual.svg" alt="">
+
+          <div class="left__heading__container">
+            <h1>The recipe results</h1>
+            <p>We took what you have and let our AI do the thinking. Here are 3 easy recipes you can make right now!</p>
+            <ul class="choosen__elements" *ngIf="preferences$ | async as preferences">
+              <li><span class="tag">{{ preferences.cuisine || '' }}</span></li>
+              <li><span class="tag">{{ cookTimeLabels[preferences.cookTime] || '' }}</span></li>
+            </ul>
+          </div>
+
+
+
+        </article>
+
+        <section class="summery-card__section">
+          <article class="summary-card" *ngFor="let recipe of recipeResults$ | async; trackBy: trackByIndex">
+            <div class="summary-card__body">
+              <div class="summary-card__header">
+                <img src="assets/img/recipe-results/ring.svg" alt="">
+                <span class="summary-card__label">Recipe {{ recipe.order }}</span>
+              </div>
+
+              <h2>{{ recipe.title }}</h2>
+              <div class="summary-card__meta">
+                <img src="assets/img/choose-your-preferences/time.svg" alt="" aria-hidden="true" />
+                <span>Cooking time: {{ recipe.cookingTimeMinutes }}min</span>
+              </div>
+            </div>
+            <button type="button" class="summary-card__action" (click)="viewRecipe(recipe.id)">View</button>
+          </article>
+        </section>
+
+        <div class="results__actions">
+          <button type="button" (click)="startOver()">Generate new recipe <img
+              src="assets/img/recipe-results/Arrow 18.svg" alt=""></button>
+        </div>
+      </ng-template>
+    </section>
+  </div>
+</main>

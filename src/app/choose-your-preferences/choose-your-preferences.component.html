@@ -1,0 +1,119 @@
+<main class="preferences">
+  <header class="preferences__brand">
+    <app-header-green-logo></app-header-green-logo>
+    <div>
+      <button type="button" (click)="goBack()" aria-label="Go back">
+        <img src="assets/img/choose-your-preferences/Arrow 11.svg" alt="">
+        <p class="ingedients d_none">Ingredients</p>
+      </button>
+    </div>
+  </header>
+
+  <div class="preferences__body">
+    <section class="preferences__panel">
+      <h1>Choose your preferences</h1>
+      <div class="preferences__heading__inner">
+        <article>
+          <h2>How many portions you need?</h2>
+          <div class="counter">
+            <button type="button" aria-label="Decrease portions" (click)="adjustPortions(-1)">
+              <img src="assets/img/choose-your-preferences/minus.svg" alt="">
+            </button>
+            <span><strong>{{ portions }}</strong> Portions</span>
+            <button type="button" aria-label="Increase portions" (click)="adjustPortions(1)">
+              <img src="assets/img/choose-your-preferences/plus.svg" alt="">
+            </button>
+          </div>
+        </article>
+
+        <article>
+          <h2>How many are cooking?</h2>
+          <div class="counter">
+            <button type="button" aria-label="Decrease cooks" (click)="adjustCooks(-1)">
+              <img src="assets/img/choose-your-preferences/minus.svg" alt="">
+            </button>
+            <span><strong>{{ cooks }}</strong> Person</span>
+            <button type="button" aria-label="Increase cooks" (click)="adjustCooks(1)">
+              <img src="assets/img/choose-your-preferences/plus.svg" alt="">
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="preferences__options">
+      <article>
+        <header>
+          <img src="assets/img/choose-your-preferences/time.svg" alt="" aria-hidden="true">
+          <h2>Cooking time</h2>
+        </header>
+
+        <ul>
+          <li *ngFor="let option of cookingOptions; index as idx">
+            <input class="pill-input" type="radio" name="cooking-time" [id]="'cooktime-' + idx"
+              [checked]="selectedCooking === option.value" (change)="selectCooking(option.value)">
+            <label class="pill" [class.is-active]="selectedCooking === option.value" [for]="'cooktime-' + idx">
+              {{ option.label }}
+            </label>
+            <p>{{ option.description }}</p>
+          </li>
+        </ul>
+      </article>
+
+      <article>
+        <header>
+          <img src="assets/img/choose-your-preferences/globe.svg" alt="" aria-hidden="true">
+          <h2>Cuisine</h2>
+        </header>
+
+        <ul class="pill-group">
+          <li *ngFor="let option of cuisineOptions; index as idx">
+            <input class="pill-input" type="radio" name="cuisine" [id]="'cuisine-' + idx"
+              [checked]="isCuisineSelected(option)" (change)="selectCuisine(option)">
+            <label class="pill" [class.is-active]="isCuisineSelected(option)" [for]="'cuisine-' + idx">
+              {{ option }}
+            </label>
+          </li>
+        </ul>
+      </article>
+
+      <article>
+        <header>
+          <img src="assets/img/choose-your-preferences/cutlery.svg" alt="" aria-hidden="true">
+          <h2>Diet preferences</h2>
+        </header>
+
+        <ul class="pill-group">
+          <li *ngFor="let option of dietOptions; index as idx">
+            <input class="pill-input" type="radio" name="diet" [id]="'diet-' + idx"
+              [checked]="isDietSelected(option)" (change)="selectDiet(option)">
+            <label class="pill" [class.is-active]="isDietSelected(option)" [for]="'diet-' + idx">
+              {{ option }}
+            </label>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </div>
+
+  <div class="submit__container">
+    <button type="button" class="preferences__submit" (click)="generateRecipe()"
+      [disabled]="!canGenerateRecipe || (quota$ | async)?.remainingIp === 0 || (quota$ | async)?.remainingGlobal === 0">
+      Generate recipe
+    </button>
+  </div>
+
+  <p class="preferences__quota-loading" *ngIf="quotaLoading$ | async">Checking quota...</p>
+  <div class="preferences__quota" *ngIf="quota$ | async as quota">
+    <p>
+      Remaining today: <strong>{{ quota.remainingIp }}</strong>/3 for your IP,
+      <strong>{{ quota.remainingGlobal }}</strong>/12 total.
+    </p>
+    <p class="preferences__quota-note">Reset daily at 00:00 ({{ quota.timeZone }}).</p>
+  </div>
+  <p class="preferences__quota-error" *ngIf="hasTriedGenerate && (quotaError$ | async) as error">
+    {{ error }}
+  </p>
+
+  <app-footer></app-footer>
+</main>

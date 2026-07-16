@@ -1,0 +1,123 @@
+@use '../../styles/variables' as *;
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background-color: $main_green;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px 32px;
+  z-index: 1000;
+}
+
+.loading-screen__brand {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.loading-screen__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.loading-screen__animation {
+  width: min(360px, 90vw);
+  height: min(360px, 50vh);
+  background-color: $background_green_article_cookbook;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-screen__lottie {
+  width: min(300px, 70vw);
+  height: min(300px, 70vw);
+  display: block;
+}
+
+.loading-screen__text {
+  margin: 0;
+  color: $very_light_cream;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.loading-screen__dots {
+  display: inline-flex;
+  width: 1.1em;
+  gap: 0.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.loading-screen__dots span {
+  display: inline-block;
+  width: 0.3em;
+  opacity: 0;
+}
+
+.loading-screen__dots span:nth-child(1) {
+  animation: dot-one 1.2s step-end infinite;
+}
+
+.loading-screen__dots span:nth-child(2) {
+  animation: dot-two 1.2s step-end infinite;
+}
+
+.loading-screen__dots span:nth-child(3) {
+  animation: dot-three 1.2s step-end infinite;
+}
+
+@keyframes dot-one {
+  0% {
+    opacity: 0;
+  }
+  1%,
+  75% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot-two {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot-three {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  75% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}

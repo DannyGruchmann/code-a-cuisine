@@ -1,0 +1,394 @@
+@use '../../styles/variables' as *;
+
+%pill-base {
+  border-radius: 999px;
+  min-width: 64px;
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $darker_green;
+  color: $main_green;
+  font-size: 16px;
+}
+
+%detail-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: unset;
+  border: unset;
+  color: $main_green;
+  cursor: pointer;
+}
+
+%collapsible {
+  max-height: 1000px;
+  opacity: 1;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.detail {
+  min-height: 100vh;
+  padding: 24px 8px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .preferences__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+  }
+
+  &__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    background: $light_cream;
+    border-radius: 24px;
+    margin: 6px;
+    padding: 20px;
+  }
+
+  &__chefs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      min-width: 92px;
+      height: 27px;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 3px;
+      border-style: unset;
+      background-color: #D7DFD7;
+      border-radius: 6px;
+    }
+  }
+
+  &__nutrition {
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+    }
+  }
+
+  &__nutrition-grid {
+    display: flex;
+    gap: 15px;
+
+    span {
+      display: block;
+      color: $main_green;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 0;
+    list-style: none;
+    padding: 0;
+
+    .tag {
+      @extend %pill-base;
+    }
+
+    .like__button {
+      @extend %pill-base;
+      gap: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+  }
+
+  &__ingredients {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+
+    img {
+      width: 100%;
+    }
+
+    h3 {
+      color: $lighting_green;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    li {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    button {
+      @extend %detail-toggle-button;
+
+      img {
+        width: 14px;
+        height: 8px;
+      }
+    }
+  }
+
+  &__directions {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+
+    p {
+      font-size: 16px;
+      font-weight: 500;
+      color: $main_green;
+    }
+
+    button {
+      @extend %detail-toggle-button;
+
+      img {
+        width: 14px;
+        height: 8px;
+      }
+    }
+  }
+}
+
+.detail__directions_img {
+  width: 100%;
+}
+
+.detail__directions ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  @extend %collapsible;
+  max-height: 2000px;
+}
+
+.detail__directions ol.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.step__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+  }
+
+  small {
+    color: #5a6a58;
+  }
+}
+
+.step__index {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $light_cream;
+  color: $main_green;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.directions__headings {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: $main_green;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    min-width: 92px;
+    height: 27px;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 3px;
+    background-color: #D7DFD7;
+    border-radius: 6px;
+  }
+}
+
+.summery__upper_container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cooking__details {
+  border: solid 3px;
+  border-radius: 16px;
+  border-color: $light_cream;
+  background-color: $very_light_cream;
+}
+
+.cooking__time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+
+  img {
+    height: 20px;
+    width: 20px;
+  }
+
+  span {
+    font-size: 18px;
+    font-weight: 500;
+    color: $main_green;
+  }
+}
+
+.detail__time {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: $main_green;
+  }
+}
+
+.detail__ingredients_lists {
+  @extend %collapsible;
+
+  ul {
+    padding-left: 24px;
+  }
+
+  span {
+    margin: 0;
+    display: flex;
+    gap: 4px;
+  }
+}
+
+.detail__ingredients_lists.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.font__container {
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.like__section {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+
+  button {
+    border-style: unset;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+      width: 40px;
+      height: 36px;
+    }
+  }
+
+}
+
+.go_to_cookbook {
+  display: flex;
+  padding: 12px 20px;
+  background-color: $light_green;
+  border-radius: 16px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  button {
+    border: unset;
+    width: 110px;
+    height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+    color: $very_light_cream;
+    background-color: $main_green;
+    cursor: pointer;
+  }
+}
+
+.detail__actions {
+  display: none;
+  justify-content: end;
+
+  button {
+    background: transparent;
+    border: none;
+    color: $main_green;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+
+    img {
+      width: 20px;
+    }
+  }
+}
+
+.inner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}

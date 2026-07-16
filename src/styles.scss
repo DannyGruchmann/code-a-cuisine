@@ -1,0 +1,85 @@
+@use './styles/variables' as *;
+
+.preferences,
+.library,
+.impressum {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 16px 48px;
+  color: $main_green;
+  background-color: white;
+  font-family: 'Quicksand';
+}
+
+.preferences__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  button {
+    border-style: unset;
+    background-color: transparent;
+    cursor: pointer;
+  }
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    src: url('assets/fonts/Quicksand/Quicksand-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('assets/fonts/Ubuntu/Ubuntu-Regular.ttf') format('truetype');
+}
+
+body {
+    margin: 0;
+}
+
+html,
+body,
+app-root {
+    height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span,
+label,
+button,
+strong,
+li {
+    font-family: 'Quicksand';
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: $main_green transparent;
+}
+
+/* Chrome / Edge / Safari */
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: $main_green;
+    border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.d_none {
+    display: none;
+}

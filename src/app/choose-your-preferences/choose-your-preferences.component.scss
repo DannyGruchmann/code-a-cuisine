@@ -1,0 +1,211 @@
+@use '../../styles/variables' as *;
+
+.preferences {
+  &__back {
+    font-size: 28px;
+    color: $main_green;
+    text-decoration: none;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    article {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      button {
+        background-color: transparent;
+        border-style: unset;
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        &:hover {
+          background-color: $light_green;
+        }
+      }
+
+      span {
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &__options {
+    background-color: $light_green;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    article {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        text-align: center;
+
+        p {
+          margin: 0;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .pill {
+      border: none;
+      background-color: $light_cream;
+      border-radius: 999px;
+      font-size: 16px;
+      color: $main_green;
+      min-width: 82px;
+      height: 28px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &.is-active {
+        background-color: $mid_green;
+      }
+    }
+
+    .pill-group {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      .pill {
+        padding: 0 16px;
+      }
+    }
+  }
+
+  .preferences__body {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  &__submit {
+    width: 156px;
+    height: 52px;
+    border: none;
+    background-color: $main_green;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__quota-loading {
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  &__quota {
+    text-align: center;
+    font-size: 14px;
+
+    p {
+      margin: 4px 0;
+    }
+  }
+
+  &__quota-note {
+    opacity: 0.7;
+  }
+
+  &__quota-error {
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+    color: #c1433c;
+  }
+}
+
+.submit__container {
+  display: flex;
+  justify-content: center;
+}
+
+.pill-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
